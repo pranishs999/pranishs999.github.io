@@ -13,8 +13,10 @@ create table if not exists public.skills(id uuid primary key default gen_random_
 
 do $$ declare t text; begin foreach t in array array['projects','experience','education','achievements','certifications','skills'] loop
 execute format('alter table public.%I enable row level security',t);
-execute format('drop policy if exists "Public read published" on public.%I; create policy "Public read published" on public.%I for select to anon,authenticated using (is_published=true)',t);
-execute format('drop policy if exists "Admin manage content" on public.%I; create policy "Admin manage content" on public.%I for all to authenticated using (public.is_portfolio_admin()) with check (public.is_portfolio_admin())',t);
+execute format('drop policy if exists "Public read published" on public.%I',t);
+execute format('create policy "Public read published" on public.%I for select to anon,authenticated using (is_published=true)',t);
+execute format('drop policy if exists "Admin manage content" on public.%I',t);
+execute format('create policy "Admin manage content" on public.%I for all to authenticated using (public.is_portfolio_admin()) with check (public.is_portfolio_admin())',t);
 end loop; end $$;
 alter table public.admin_users enable row level security;
 create policy "Admin can read own row" on public.admin_users for select to authenticated using(user_id=auth.uid());
