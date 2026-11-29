@@ -24,7 +24,7 @@ Python · C/C++ · JavaScript · Django · Kotlin · Jetpack Compose · NumPy ·
 - Portfolio: https://pranishs999.github.io/
 - GitHub: https://github.com/pranishs999
 - LinkedIn: https://www.linkedin.com/in/pranish-shrestha-2262a322a/
-- Email: pran​​ishs999@gmail.com
+- Email: pranishs999@gmail.com
 
 ---
 
