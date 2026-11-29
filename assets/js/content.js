@@ -9,7 +9,8 @@
     return response.json();
   };
   const el = (tag, cls, value) => { const node=document.createElement(tag); if(cls) node.className=cls; if(value!==undefined) node.textContent=value; return node; };
-  const link = (href,label,cls) => { if(!href) return null; const a=el("a",cls,label); a.href=href; a.target="_blank"; a.rel="noopener noreferrer"; return a; };
+  const safeHttps = (value) => { try { const url=new URL(value,window.location.origin); return url.protocol==="https:" ? url.href : ""; } catch { return ""; } };
+  const link = (href,label,cls) => { const safe=safeHttps(href); if(!safe) return null; const a=el("a",cls,label); a.href=safe; a.target="_blank"; a.rel="noopener noreferrer"; return a; };
   async function hydrateProjects() {
     const rows=await get("projects"); if(!rows.length) return;
     const grid=document.querySelector(".project-grid"); if(!grid) return; grid.replaceChildren();
@@ -18,7 +19,7 @@
       const category=String(p.category||"").toLowerCase();card.dataset.category=category.includes("research")||String(p.title||"").toLowerCase().includes("aldra")?"research":category.includes("android")||category.includes("app")?"app":"web";card.dataset.title=[p.title,p.description,p.category,(p.technologies||[]).join(" ")].join(" ").toLowerCase();
       top.append(num,status); card.append(top);
       const art=el("div","project-art cms-art");
-      if(p.image_url){const img=el("img","");img.src=p.image_url;img.alt=p.title+" project preview";img.loading="lazy";art.append(img);}
+      if(p.image_url){const safeImage=safeHttps(p.image_url);if(safeImage){const img=el("img","");img.src=safeImage;img.alt=p.title+" project preview";img.loading="lazy";img.decoding="async";art.append(img);}}
       else art.append(el("span","cms-initials",(p.title||"P").split(/\s+/).slice(0,2).map(x=>x[0]).join("").toUpperCase()));
       const info=el("div","project-info");info.append(el("p","project-type",(p.category||"PROJECT").toUpperCase()),el("h3","",p.title),el("p","",p.description));
       const tags=el("div","tag-list");(p.technologies||[]).forEach(t=>tags.append(el("span","",t)));info.append(tags);
