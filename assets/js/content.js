@@ -9,7 +9,8 @@
     return response.json();
   };
   const el = (tag, cls, value) => { const node=document.createElement(tag); if(cls) node.className=cls; if(value!==undefined) node.textContent=value; return node; };
-  const safeHttps = (value) => { try { const url=new URL(value,window.location.origin); return url.protocol==="https:" ? url.href : ""; } catch { return ""; } };\n  const link = (href,label,cls) => { const safe=safeHttps(href); if(!safe) return null; const a=el("a",cls,label); a.href=safe; a.target="_blank"; a.rel="noopener noreferrer"; return a; };
+  const safeHttps = (value) => { try { const url=new URL(value,window.location.origin); return url.protocol==="https:" ? url.href : ""; } catch { return ""; } };
+  const link = (href,label,cls) => { const safe=safeHttps(href); if(!safe) return null; const a=el("a",cls,label); a.href=safe; a.target="_blank"; a.rel="noopener noreferrer"; return a; };
   async function hydrateProjects() {
     const rows=await get("projects"); if(!rows.length) return;
     const grid=document.querySelector(".project-grid"); if(!grid) return; grid.replaceChildren();
