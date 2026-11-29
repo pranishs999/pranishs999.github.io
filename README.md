@@ -4,7 +4,7 @@ A responsive pixel-art and 3D portfolio for Pranish Shrestha. The public site is
 
 ## Admin CMS
 
-The `admin/` directory contains a separate React + Vite administration app for `admin.pranishs.com.np`. Supabase provides authentication, content tables and public asset storage.
+The public portfolio is published at `https://pranishs999.github.io/`. The `admin/` directory contains a separate React + Vite administration app; it is not part of the GitHub Pages static site. Supabase provides authentication, content tables and public asset storage.
 
 ### Setup
 1. Create a Supabase project and run `supabase/migrations/001_initial.sql` in the SQL Editor.
@@ -16,10 +16,10 @@ Published content is publicly readable. Writes are restricted by RLS to IDs in `
 
 ### Vercel deployment
 Create two Vercel projects from this repository:
-- Public site: root directory `.`, domain `pranishs.com.np`.
-- Admin app: root directory `admin`, domain `admin.pranishs.com.np`.
+- Public site: GitHub Pages from the `main` branch, root directory `/`.
+- Admin app: root directory `admin`, deployed separately on Vercel if desired.
 
-Set the Supabase environment variables only on the admin project. DNS and Supabase project setup still require the account owner.
+Set the Supabase environment variables only on the admin project. The public portfolio canonical domain is `https://pranishs999.github.io/`. Supabase project setup and any separate admin deployment still require the account owner.
 
 ## Content integrity
 The public redesign keeps the existing profile image and résumé. Existing education, work history and achievements are preserved. ALDRA, NIV and Bakaiya Krishi Saathi are labelled as research/prototype work. The repository did not contain original certificate images, so the redesign does not fabricate them.

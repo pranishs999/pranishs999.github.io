@@ -8,6 +8,6 @@
 <g transform="translate(820 170)"><path d="M0 35 45 10 90 35 45 60Z" fill="#62e6d5" opacity=".75"/><path d="M0 35v42l45 24V60Z" fill="#2c8d8c"/><path d="M90 35v42l-45 24V60Z" fill="#5a65a5"/></g>
 <text x="72" y="105" fill="#62e6d5" font-family="monospace" font-size="16" letter-spacing="5">BUILD / LEARN / RESEARCH</text>
 <text x="68" y="172" fill="#f2f5fa" font-family="Arial,sans-serif" font-size="54" font-weight="700">PRANISH SHRESTHA</text>
-<text x="72" y="210" fill="#a8bdd2" font-family="monospace" font-size="17" letter-spacing="2">SOFTWARE DEVELOPER  ·  CS EDUCATOR  ·  AI RESEARCHER</text>
+<text x="72" y="210" fill="#a8bdd2" font-family="monospace" font-size="17" letter-spacing="2">SOFTWARE DEVELOPER · CS EDUCATOR · AI RESEARCHER</text>
 <rect x="72" y="238" width="220" height="3" fill="url(#glow)"><animate attributeName="width" values="220;310;220" dur="6s" repeatCount="indefinite"/></rect>
-<style>@media(prefers-reduced-motion:reduce){animate{display:none}}</style></svg>
+</svg>
