@@ -3,8 +3,8 @@
   if (!cfg.supabaseUrl || !cfg.supabaseAnonKey) return;
   const base = cfg.supabaseUrl.replace(/\/$/, "") + "/rest/v1/";
   const headers = { apikey: cfg.supabaseAnonKey, Authorization: "Bearer " + cfg.supabaseAnonKey };
-  const get = async (table) => {
-    const response = await fetch(base + table + "?select=*&is_published=eq.true&order=order_index.asc", { headers });
+  const get = async (table, extraQuery = "") => {
+    const response = await fetch(base + table + "?select=*&is_published=eq.true" + extraQuery + "&order=order_index.asc", { headers });
     if (!response.ok) throw new Error("Unable to load " + table);
     return response.json();
   };
@@ -12,10 +12,10 @@
   const safeHttps = (value) => { try { const url=new URL(value,window.location.origin); return url.protocol==="https:" ? url.href : ""; } catch { return ""; } };
   const link = (href,label,cls) => { const safe=safeHttps(href); if(!safe) return null; const a=el("a",cls,label); a.href=safe; a.target="_blank"; a.rel="noopener noreferrer"; return a; };
   async function hydrateProjects() {
-    const rows=await get("projects"); if(!rows.length) return;
+    const rows=await get("projects","&is_featured=eq.true"); if(!rows.length) return;
     const grid=document.querySelector(".project-grid"); if(!grid) return; grid.replaceChildren();
     rows.forEach((p,i)=>{
-      const card=el("article","project-card"),top=el("div","project-top"),num=el("span","project-number",String(i+1).padStart(2,"0")),status=el("span","project-status",p.status||"Project");
+      const card=el("article","project-card"),top=el("div","project-top"),num=el("span","project-number",p.category||"Project"),status=el("span","project-status",p.status||"Project");
       const category=String(p.category||"").toLowerCase();card.dataset.category=category.includes("research")||String(p.title||"").toLowerCase().includes("aldra")?"research":category.includes("android")||category.includes("app")?"app":"web";card.dataset.title=[p.title,p.description,p.category,(p.technologies||[]).join(" ")].join(" ").toLowerCase();
       top.append(num,status); card.append(top);
       const art=el("div","project-art cms-art");
