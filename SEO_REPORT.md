@@ -1,36 +1,40 @@
-# Portfolio SEO and AI-discovery report
+# Portfolio review and implementation notes
 
-**Target:** https://pranishs999.github.io/  
-**Review date:** 2026-11-29  
-**Scope:** Repository-level implementation review. This is not a live crawler audit or a ranking guarantee.
+**Site:** https://pranishs999.github.io/  
+**Review date:** 2026-11-29
 
-## Implemented
+## Current presentation
 
-- One canonical HTTPS URL and consistent Open Graph/Twitter preview metadata.
-- Descriptive title and natural-language page description focused on the real portfolio topics.
-- Person, WebSite, and ProfilePage JSON-LD with the existing public identity, location, contact, social profiles, and areas of work.
-- `robots.txt` and an XML sitemap.
-- `llms.txt` with a concise, status-aware description of the person and selected projects.
-- Semantic headings, section IDs, accessible navigation labels, and existing descriptive project content.
-- No fabricated testimonials, client logos, credentials, review ratings, or project launch claims.
+The portfolio is intentionally curated around four projects:
 
-## Technical and content risks to monitor
+1. **ALDRA** — compact query-domain prediction research; active development.
+2. **Bakaiya Krishi Saathi** — Android agricultural information prototype with a separate Django admin CMS.
+3. **JMOX** — academic and mathematics programme management prototype; repository last updated September 2026.
+4. **Remote Server Web** — private file-sharing prototype; repository last updated August 2026.
 
-1. Verify GitHub Pages deployment and confirm the canonical URL returns HTTP 200.
-2. Test the live page in Google Search Console and Bing Webmaster Tools; submit the sitemap.
-3. Validate JSON-LD with Schema.org Validator / Google Rich Results Test. A valid Person/ProfilePage graph does not guarantee a rich result.
-4. Check mobile Core Web Vitals on real devices. The Three.js hero now caps rendering at 30 FPS, limits pixel ratio, disables antialiasing, and reduces particle count; measure before further tuning.
-5. Confirm all project descriptions, dates, and status labels against current public facts. Keep research and prototypes clearly labelled.
-6. Add a proper social preview image (1200×630) if a dedicated share graphic is created. The existing portrait is used for now.
-7. Avoid keyword stuffing and generated filler. Keep the portfolio's first-hand project detail, outcomes, repository links, and authorship clear.
+Older exercises and unrelated experiments remain in GitHub but are not featured as current flagship projects. A repository is not described as discontinued merely because it has not had a recent commit.
 
-## AI-search readiness
+## Visual and content changes
 
-The `llms.txt` file is supplemental context, not a standardized guarantee that AI crawlers will read or cite the site. Clear visible page content, consistent identity data, crawlability, reputable references, and accurate project documentation remain more important. Do not block legitimate search crawlers unless there is a deliberate policy reason.
+- Removed game-character language, numbered character labels, collaboration banner, exaggerated project counts and decorative placeholder artwork.
+- Replaced template-like copy with direct descriptions of software development, education and research.
+- Added explicit project status labels and links to the relevant source repositories.
+- Kept the existing personal photograph as the source for the monochrome pixel portrait.
+- Increased portrait sampling resolution and cropped out the large empty sky so the face, shoulders and torso receive more of the available detail.
+- Kept the portrait behind hero text and retained pointer interaction and reduced-motion support.
+- Updated README and llms.txt so they no longer describe removed projects or the old 3D scene.
 
-## Not verified in this repository review
+## Technical notes
 
-- Live indexing, search ranking, AI citations, Core Web Vitals, or accessibility scores.
-- Hosting-level security response headers.
-- The production Supabase project's actual RLS state, administrator roster, authentication settings, or storage policies.
-- Third-party CDN availability.
+- Public site: static HTML, CSS and vanilla JavaScript; no build step.
+- The portrait is rendered in a canvas from the existing local image asset. No generic avatar or replacement portrait is used.
+- Project cards are curated manually; old repository history is preserved.
+- The admin application is separate from the public static site.
+
+## Not verified
+
+- Live browser rendering, facial likeness at desktop/mobile sizes, mobile frame rate and battery use.
+- Live search indexing, AI search citations, Core Web Vitals or accessibility scores.
+- Production Supabase configuration, hosting headers or separate admin deployment.
+
+JavaScript syntax and static markup checks passed in the working branch. Real-device visual review is still required for the portrait because syntax checks cannot tell whether a face is recognizable.

@@ -1,25 +1,36 @@
 # Pranish Shrestha — Portfolio
 
-A responsive pixel-art and 3D portfolio for Pranish Shrestha. The public site is static and requires no build step. It features a Three.js voxel island scene with a CSS fallback, a pixelated portrait generated from the existing profile photo, project search and filters, project detail dialogs, command-palette navigation, scroll progress, and reduced-motion controls.
+A static portfolio built with HTML, CSS and JavaScript. It presents selected software projects, research, education, experience and contact information.
 
-## Admin CMS
+Live site: https://pranishs999.github.io/
 
-The public portfolio is published at `https://pranishs999.github.io/`. The `admin/` directory contains a separate React + Vite administration app; it is not part of the GitHub Pages static site. Supabase provides authentication, content tables and public asset storage.
+## Featured work
 
-### Setup
-1. Create a Supabase project and run `supabase/migrations/001_initial.sql` in the SQL Editor.
-2. Create the first admin user in Supabase Authentication. Add that user's UUID to `public.admin_users` from the SQL Editor. Never expose the service-role key in the browser.
-3. Copy `admin/.env.example` to `admin/.env.local` and set `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY`.
-4. Run `cd admin && npm install && npm run dev`.
+- **ALDRA** — compact query-domain prediction research. Current scope: classify queries into Mathematics, Science, Computer Science or General and return a confidence score. Research in progress. [Repository](https://github.com/pranishs999/Aldra-tracker)
+- **Bakaiya Krishi Saathi** — Nepali-first agricultural information app for Bakaiya farmers, with a separate Django content-management system. Android and CMS prototypes. [Android app](https://github.com/pranishs999/KrishiSaathi) · [Admin CMS](https://github.com/pranishs999/BKS-CMS)
+- **JMOX** — cross-platform academic and mathematics programme management system. Prototype repository. [Repository](https://github.com/pranishs999/JMOX)
+- **Remote Server Web** — self-hosted private file-sharing application for a small team. Prototype repository. [Repository](https://github.com/pranishs999/Remote_server_web)
 
-Published content is publicly readable. Writes are restricted by RLS to IDs in `admin_users`.
+The portfolio deliberately features a small selection. Other repositories remain available from the GitHub profile but are not presented as current flagship work.
 
-### Vercel deployment
-Create two Vercel projects from this repository:
-- Public site: GitHub Pages from the `main` branch, root directory `/`.
-- Admin app: root directory `admin`, deployed separately on Vercel if desired.
+## Implementation
 
-Set the Supabase environment variables only on the admin project. The public portfolio canonical domain is `https://pranishs999.github.io/`. Supabase project setup and any separate admin deployment still require the account owner.
+- Static HTML, CSS and vanilla JavaScript. No build step is required for the public site.
+- Responsive layout, project filtering, reduced-motion support and an animated monochrome portrait rendered from the existing profile photograph.
+- Project status labels distinguish research in progress from prototypes; a prototype is not represented as a released product.
 
-## Content integrity
-The public redesign keeps the existing profile image and résumé. Existing education, work history and achievements are preserved. ALDRA, NIV and Bakaiya Krishi Saathi are labelled as research/prototype work. The repository did not contain original certificate images, so the redesign does not fabricate them.
+## Administration
+
+The `admin/` directory contains a separate React + Vite content-management app. Supabase is used for authentication and content storage. It is not required to serve the public static site.
+
+To configure the admin app:
+1. Create a Supabase project and apply the SQL migration in `supabase/migrations/`.
+2. Configure the first admin user and the `admin_users` access table.
+3. Copy `admin/.env.example` to `admin/.env.local` and set the Supabase URL and anon key.
+4. Run `npm install` and `npm run dev` inside `admin/`.
+
+Never place a Supabase service-role key in browser code.
+
+## Deployment
+
+The public site is configured for GitHub Pages at `https://pranishs999.github.io/`. The admin app is separate and requires its own deployment and environment variables.

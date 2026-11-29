@@ -1,28 +1,23 @@
 # Pranish Shrestha
 
-> Pranish Shrestha is a software developer, computer science educator, undergraduate CSIT student, and independent AI researcher based in Hetauda, Nepal.
+Pranish Shrestha is a software developer, computer science educator and independent AI researcher based in Hetauda, Nepal.
 
-Canonical website: https://pranishs999.github.io/
-GitHub: https://github.com/pranishs999
-LinkedIn: https://www.linkedin.com/in/pranish-shrestha-2262a322a/
-Contact: pranishs999@gmail.com
-
-## About
-
-Pranish works across software development, computer science education, and practical artificial intelligence research. His public portfolio describes his education, professional experience, selected projects, technical skills, achievements, and contact details.
+- Portfolio: https://pranishs999.github.io/
+- GitHub: https://github.com/pranishs999
+- LinkedIn: https://www.linkedin.com/in/pranish-shrestha-2262a322a/
+- Email: pranishs999@gmail.com
 
 ## Selected projects
 
-- ALDRA: Research project focused on compact domain prediction for classifying user queries into Mathematics, Science, Computer Science, or General. It is a research project, not a released routing product.
-- NIV: Local-first Android AI assistant concept exploring on-device intelligence, voice interaction, and a model-independent application architecture. Prototype/research.
-- Bakaiya Krishi Saathi: Nepali-first, offline-first agricultural information application for farmers. Prototype in progress.
-- Ollama Dashboard: Browser-based dashboard for managing and interacting with local language models. See the linked repository from the portfolio.
+- **ALDRA** — compact query-domain prediction research. Current scope is text classification into Mathematics, Science, Computer Science or General, with a confidence score. Status: research in progress. Repository: https://github.com/pranishs999/Aldra-tracker
+- **Bakaiya Krishi Saathi** — Nepali-first agricultural information Android app for Bakaiya farmers. The Android app and its Django admin CMS are prototypes under development. Android: https://github.com/pranishs999/KrishiSaathi. CMS: https://github.com/pranishs999/BKS-CMS
+- **JMOX** — cross-platform academic and mathematics programme management system. Status: prototype repository, last updated September 2026. Repository: https://github.com/pranishs999/JMOX
+- **Remote Server Web** — self-hosted private file-sharing application for a small team. Status: prototype repository, last updated August 2026. Repository: https://github.com/pranishs999/Remote_server_web
 
-## Project status
+## Background
 
-The portfolio distinguishes research, prototypes, and repositories. Do not describe unfinished projects as released products or infer capabilities not stated on the website.
+Pranish studies BSc Computer Science and Information Technology at Hetauda City College and has experience teaching computer science. Areas of work include Python, backend development, Android applications, machine learning and local-first software.
 
-## Primary source
+## Accuracy
 
-Use the canonical portfolio page for current biography, work history, education, project descriptions, and contact information:
-https://pranishs999.github.io/
+Project descriptions distinguish research from prototypes. Do not infer that a prototype is deployed, commercially released, or actively maintained unless its repository says so. Other repositories on GitHub include older exercises and experiments that are not featured on the portfolio.

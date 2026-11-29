@@ -101,4 +101,17 @@ body:before{display:none}
  .hero h1{max-width:560px}
  .project-info{padding:19px}
 }
-@media(prefers-reduced-motion:reduce){#world-canvas{display:none}}
+
+
+.project-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.project-card{min-height:0}
+.project-info{display:flex;flex-direction:column}
+.project-info .tag-list{margin-top:18px}
+.project-info .project-foot{margin-top:18px}
+.project-info .project-link{margin-top:14px}
+.cms-project-links{margin-top:12px;gap:16px}
+.cms-project-links .project-link{margin-top:0}
+.hero-stage{pointer-events:none}
+.scene-frame{pointer-events:auto}
+#world-canvas{pointer-events:auto}
+@media(max-width:700px){.project-grid{grid-template-columns:1fr}.hero-stage{opacity:.56}}
