@@ -178,3 +178,6 @@ body:before{display:none}
  .hero-intro{max-width:38rem!important}
  .hero-actions{flex-wrap:wrap!important}
 }
+
+/* Keep the silhouette mask hidden; JavaScript samples it into the canvas. */
+#portrait-mask{display:none!important}
