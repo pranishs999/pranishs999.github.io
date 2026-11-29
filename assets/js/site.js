@@ -22,121 +22,236 @@ if(!reduceMotion&&window.matchMedia("(pointer:fine)").matches){$$(".project-card
 function createPixelPortrait(){
  const canvas=$("#world-canvas"),frame=$(".scene-frame"),img=$("#portrait-source");
  if(!canvas||!frame||!img)return;
+
  const ctx=canvas.getContext("2d",{alpha:true,desynchronized:true});
- const sample=document.createElement("canvas"),sctx=sample.getContext("2d",{willReadFrequently:true});
- const reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+ const sample=document.createElement("canvas");
+ const sctx=sample.getContext("2d",{willReadFrequently:true});
+ if(!ctx||!sctx)return;
+
  const logos=["PYTHON","JAVASCRIPT","C++","GIT / GITHUB","LINUX","DJANGO","AI / ML"];
  const pointer={x:-9999,y:-9999,active:false};
  let width=0,height=0,dpr=1,particles=[],portraitTargets=[],logoTargets=[];
- let raf=0,last=0,phaseStart=0,phase="assemble",logoIndex=0,motionPaused=false;
+ let raf=0,last=0,phaseStart=0,phase="assemble",logoIndex=0;
+ let motionPaused=document.body.classList.contains("reduce-motion");
  const rand=(a,b)=>a+Math.random()*(b-a);
+
  function resize(){
   const r=frame.getBoundingClientRect();
+  if(!r.width||!r.height)return;
   dpr=Math.min(window.devicePixelRatio||1,1.25);
-  width=Math.max(1,Math.floor(r.width));height=Math.max(1,Math.floor(r.height));
-  canvas.width=Math.floor(width*dpr);canvas.height=Math.floor(height*dpr);
-  canvas.style.width=width+"px";canvas.style.height=height+"px";
+  width=Math.max(1,Math.floor(r.width));
+  height=Math.max(1,Math.floor(r.height));
+  canvas.width=Math.floor(width*dpr);
+  canvas.height=Math.floor(height*dpr);
+  canvas.style.width=width+"px";
+  canvas.style.height=height+"px";
   ctx.setTransform(dpr,0,0,dpr,0,0);
   ctx.imageSmoothingEnabled=false;
   buildTargets();
  }
+
  function buildTargets(){
   if(!img.complete||!img.naturalWidth||!width||!height)return;
+
   const cols=Math.max(54,Math.min(88,Math.floor(width/6.2)));
   const rows=Math.max(48,Math.round(cols*img.naturalHeight/img.naturalWidth));
-  sample.width=cols;sample.height=rows;
-  sctx.clearRect(0,0,cols,rows);sctx.imageSmoothingEnabled=true;
+  sample.width=cols;
+  sample.height=rows;
+  sctx.clearRect(0,0,cols,rows);
+  sctx.imageSmoothingEnabled=true;
+
   const scale=Math.min((cols*.96)/img.naturalWidth,(rows*.96)/img.naturalHeight);
   const w=img.naturalWidth*scale,h=img.naturalHeight*scale;
   sctx.drawImage(img,(cols-w)/2,(rows-h)/2,w,h);
+
   const pixels=sctx.getImageData(0,0,cols,rows).data;
   portraitTargets=[];
   const cell=Math.min(width/(cols+3),height/(rows+3));
   const ox=(width-cols*cell)/2,oy=(height-rows*cell)/2;
+
   for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){
    const i=(y*cols+x)*4,alpha=pixels[i+3];
    if(alpha<35)continue;
    const lum=.2126*pixels[i]+.7152*pixels[i+1]+.0722*pixels[i+2];
    const shade=Math.round(Math.max(0,Math.min(255,lum))/17)*17;
-   portraitTargets.push({x:ox+x*cell+cell/2,y:oy+y*cell+cell/2,shade,size:cell*.94});
+   portraitTargets.push({
+    x:ox+x*cell+cell/2,
+    y:oy+y*cell+cell/2,
+    shade,
+    size:cell*.94
+   });
   }
+
+  if(!portraitTargets.length){
+   ctx.clearRect(0,0,width,height);
+   console.error("Pixel portrait loaded, but the cutout contains no visible pixels.");
+   return;
+  }
+
   particles=portraitTargets.map((p,index)=>({
-   index,x:rand(-width*.4,width*1.4),y:rand(-height*.5,height*1.5),
+   index,
+   x:rand(-width*.4,width*1.4),
+   y:rand(-height*.5,height*1.5),
    vx:0,vy:0,target:p,shade:p.shade,size:p.size
   }));
-  makeLogoTargets();phase="assemble";phaseStart=performance.now();last=0;
-  if(reduce||motionPaused)renderStatic();else start();
+
+  makeLogoTargets();
+  phase="assemble";
+  phaseStart=performance.now();
+  last=0;
+  if(motionPaused)renderStatic();
+  else start();
  }
+
  function makeLogoTargets(){
   const off=document.createElement("canvas"),o=off.getContext("2d");
-  off.width=Math.max(160,Math.floor(width*.72));off.height=Math.max(64,Math.floor(height*.3));
-  const label=logos[logoIndex%logos.length],fontSize=Math.min(32,off.width/(label.length*.62));
-  o.fillStyle="#fff";o.font="bold "+fontSize+"px monospace";o.textAlign="center";o.textBaseline="middle";
+  off.width=Math.max(160,Math.floor(width*.72));
+  off.height=Math.max(64,Math.floor(height*.3));
+  const label=logos[logoIndex%logos.length];
+  const fontSize=Math.min(32,off.width/(label.length*.62));
+  o.fillStyle="#fff";
+  o.font="bold "+fontSize+"px monospace";
+  o.textAlign="center";
+  o.textBaseline="middle";
   o.fillText(label,off.width/2,off.height/2);
-  const data=o.getImageData(0,0,off.width,off.height).data;logoTargets=[];
+  const data=o.getImageData(0,0,off.width,off.height).data;
+  logoTargets=[];
   for(let y=0;y<off.height;y+=4)for(let x=0;x<off.width;x+=4){
-   if(data[(y*off.width+x)*4+3]>90)logoTargets.push({x:(width-off.width)/2+x,y:(height-off.height)/2+y});
+   if(data[(y*off.width+x)*4+3]>90){
+    logoTargets.push({x:(width-off.width)/2+x,y:(height-off.height)/2+y});
+   }
   }
   if(!logoTargets.length)logoTargets=[{x:width/2,y:height/2}];
  }
+
  function draw(now){
-  ctx.clearRect(0,0,width,height);ctx.fillStyle="#fff";
+  ctx.clearRect(0,0,width,height);
+  ctx.fillStyle="#fff";
   const elapsed=(now-phaseStart)/1000;
+
   if(phase==="assemble"&&elapsed>2.1){phase="portrait";phaseStart=now}
   else if(phase==="portrait"&&elapsed>1.8){phase="dissolve";phaseStart=now}
   else if(phase==="dissolve"&&elapsed>1.25){phase="logo";phaseStart=now}
-  else if(phase==="logo"&&elapsed>1.0){phase="reform";phaseStart=now;logoIndex=(logoIndex+1)%logos.length;makeLogoTargets()}
+  else if(phase==="logo"&&elapsed>1.0){
+   phase="reform";phaseStart=now;
+   logoIndex=(logoIndex+1)%logos.length;
+   makeLogoTargets();
+  }
   else if(phase==="reform"&&elapsed>1.35){phase="portrait";phaseStart=now}
-  const t=phase==="dissolve"?Math.min(1,elapsed/1.2):phase==="logo"?1:phase==="reform"?Math.max(0,1-elapsed/1.35):0;
+
+  const t=phase==="dissolve"?Math.min(1,elapsed/1.2):
+   phase==="logo"?1:
+   phase==="reform"?Math.max(0,1-elapsed/1.35):0;
+
   const repel=pointer.active,px=pointer.x,py=pointer.y;
   for(let i=0;i<particles.length;i++){
    const p=particles[i],portrait=p.target,logo=logoTargets[i%logoTargets.length];
-   let tx=portrait.x+(logo.x-portrait.x)*t,ty=portrait.y+(logo.y-portrait.y)*t;
+   let tx=portrait.x+(logo.x-portrait.x)*t;
+   let ty=portrait.y+(logo.y-portrait.y)*t;
    if(phase==="assemble"&&elapsed<.65){tx=p.x;ty=p.y}
+
    const dx=px-p.x,dy=py-p.y,d2=dx*dx+dy*dy;
    let fx=0,fy=0;
-   if(repel&&d2<8100){const inv=1/Math.sqrt(d2||1),force=(1-Math.sqrt(d2)/90)*2.2;fx=-dx*inv*force;fy=-dy*inv*force}
+   if(repel&&d2<8100){
+    const distance=Math.sqrt(d2),inv=1/Math.sqrt(d2||1);
+    const force=(1-distance/90)*2.2;
+    fx=-dx*inv*force;
+    fy=-dy*inv*force;
+   }
+
    p.vx+=(tx-p.x)*.105-p.vx*.19+fx;
    p.vy+=(ty-p.y)*.105-p.vy*.19+fy;
-   p.x+=p.vx;p.y+=p.vy;
-   ctx.globalAlpha=(phase==="dissolve"||phase==="logo"||phase==="reform")?0.88:p.shade/255;
-   const size=p.size;
-   ctx.fillRect(p.x-size/2,p.y-size/2,size,size);
+   p.x+=p.vx;
+   p.y+=p.vy;
+
+   ctx.globalAlpha=(phase==="dissolve"||phase==="logo"||phase==="reform")?.88:p.shade/255;
+   ctx.fillRect(p.x-p.size/2,p.y-p.size/2,p.size,p.size);
   }
+
   ctx.globalAlpha=1;
   if(phase==="logo"||phase==="dissolve"){
-   ctx.fillStyle="rgba(255,255,255,.68)";ctx.font="9px monospace";ctx.textAlign="center";
-   ctx.fillText(logos[(logoIndex+(phase==="dissolve"?0:0))%logos.length],width/2,height*.84);
+   ctx.fillStyle="rgba(255,255,255,.68)";
+   ctx.font="9px monospace";
+   ctx.textAlign="center";
+   ctx.fillText(logos[logoIndex%logos.length],width/2,height*.84);
   }
  }
+
  function renderStatic(){
-  cancelAnimationFrame(raf);ctx.clearRect(0,0,width,height);ctx.fillStyle="#fff";
-  for(const p of particles){ctx.globalAlpha=p.shade/255;ctx.fillRect(p.target.x-p.size/2,p.target.y-p.size/2,p.size,p.size)}
+  cancelAnimationFrame(raf);
+  raf=0;
+  if(!width||!height)return;
+  ctx.clearRect(0,0,width,height);
+  ctx.fillStyle="#fff";
+  for(const p of particles){
+   ctx.globalAlpha=p.shade/255;
+   ctx.fillRect(p.target.x-p.size/2,p.target.y-p.size/2,p.size,p.size);
+  }
   ctx.globalAlpha=1;
  }
+
  function loop(now){
-  if(document.hidden||motionPaused||reduce){raf=0;return}
+  if(document.hidden||motionPaused){raf=0;return}
   raf=requestAnimationFrame(loop);
   if(now-last<20)return;
-  last=now;draw(now);
+  last=now;
+  draw(now);
  }
+
  function start(){
-  cancelAnimationFrame(raf);raf=0;
-  if(reduce||motionPaused){renderStatic();return}
-  if(!phaseStart)phaseStart=performance.now();
-  last=0;raf=requestAnimationFrame(loop);
+  cancelAnimationFrame(raf);
+  raf=0;
+  if(motionPaused){renderStatic();return}
+  phase="assemble";
+  phaseStart=performance.now();
+  last=0;
+  raf=requestAnimationFrame(loop);
  }
+
+ function imageReady(){
+  if(!img.naturalWidth){
+   console.error("Portrait image failed to load:",img.currentSrc||img.src);
+   return;
+  }
+  if(typeof img.decode==="function"){
+   img.decode().then(resize).catch(error=>{
+    console.warn("Portrait decode() rejected; trying canvas draw anyway.",error);
+    resize();
+   });
+  }else resize();
+ }
+
  frame.addEventListener("pointermove",e=>{
-  const r=frame.getBoundingClientRect();pointer.x=e.clientX-r.left;pointer.y=e.clientY-r.top;pointer.active=true;
+  const r=frame.getBoundingClientRect();
+  pointer.x=e.clientX-r.left;
+  pointer.y=e.clientY-r.top;
+  pointer.active=true;
  },{passive:true});
  frame.addEventListener("pointerleave",()=>{pointer.active=false},{passive:true});
- if(img.complete)resize();else img.addEventListener("load",resize,{once:true});
- const observer=new ResizeObserver(resize);observer.observe(frame);
+
+ if(img.complete&&img.naturalWidth)imageReady();
+ else{
+  img.addEventListener("load",imageReady,{once:true});
+  img.addEventListener("error",()=>console.error("Unable to load the portrait cutout:",img.src),{once:true});
+ }
+
+ if("ResizeObserver"in window){
+  const observer=new ResizeObserver(()=>{
+   if(img.complete&&img.naturalWidth)resize();
+  });
+  observer.observe(frame);
+ }else window.addEventListener("resize",()=>{
+  if(img.complete&&img.naturalWidth)resize();
+ },{passive:true});
+
  document.addEventListener("portfolio-motion-change",()=>{
   motionPaused=document.body.classList.contains("reduce-motion");
-  if(motionPaused)renderStatic();else start();
+  if(motionPaused)renderStatic();
+  else start();
  });
- document.addEventListener("visibilitychange",()=>{if(document.hidden){cancelAnimationFrame(raf);raf=0}else start()});
- start();
+ document.addEventListener("visibilitychange",()=>{
+  if(document.hidden){cancelAnimationFrame(raf);raf=0}
+  else if(!motionPaused)start();
+ });
 }
 createPixelPortrait();
