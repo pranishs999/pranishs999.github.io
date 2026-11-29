@@ -20,8 +20,9 @@ const title=$("h3",card)?.textContent||"Project",desc=$(".project-info>p:not(.pr
 if(!reduceMotion&&window.matchMedia("(pointer:fine)").matches){$$(".project-card").forEach(card=>{card.addEventListener("pointermove",e=>{if(card.hidden)return;const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;card.style.transform="perspective(900px) rotateY("+x*5+"deg) rotateX("+(-y*4)+"deg) translateY(-4px)"});card.addEventListener("pointerleave",()=>card.style.transform="")})}
 
 function createPixelPortrait(){
- const canvas=$("#world-canvas"),frame=$(".scene-frame"),img=$("#portrait-source");
- if(!canvas||!frame||!img)return;
+ const canvas=$("#world-canvas"),frame=$(".scene-frame");
+ const img=$("#portrait-source"),mask=$("#portrait-mask");
+ if(!canvas||!frame||!img||!mask)return;
 
  const ctx=canvas.getContext("2d",{alpha:true,desynchronized:true});
  const sample=document.createElement("canvas");
@@ -51,18 +52,22 @@ function createPixelPortrait(){
  }
 
  function buildTargets(){
-  if(!img.complete||!img.naturalWidth||!width||!height)return;
+  if(!img.complete||!img.naturalWidth||!mask.complete||!mask.naturalWidth||!width||!height)return;
 
   const cols=Math.max(54,Math.min(88,Math.floor(width/6.2)));
-  const rows=Math.max(48,Math.round(cols*img.naturalHeight/img.naturalWidth));
+  const rows=Math.max(48,Math.round(cols*mask.naturalHeight/mask.naturalWidth));
   sample.width=cols;
   sample.height=rows;
   sctx.clearRect(0,0,cols,rows);
   sctx.imageSmoothingEnabled=true;
 
-  const scale=Math.min((cols*.96)/img.naturalWidth,(rows*.96)/img.naturalHeight);
-  const w=img.naturalWidth*scale,h=img.naturalHeight*scale;
-  sctx.drawImage(img,(cols-w)/2,(rows-h)/2,w,h);
+  // The mask viewBox covers source-image coordinates y=440 through y=1280.
+  const cropTop=img.naturalHeight*(440/1280);
+  const cropHeight=img.naturalHeight*(840/1280);
+  sctx.drawImage(img,0,cropTop,img.naturalWidth,cropHeight,0,0,cols,rows);
+  sctx.globalCompositeOperation="destination-in";
+  sctx.drawImage(mask,0,0,cols,rows);
+  sctx.globalCompositeOperation="source-over";
 
   const pixels=sctx.getImageData(0,0,cols,rows).data;
   portraitTargets=[];
@@ -84,7 +89,7 @@ function createPixelPortrait(){
 
   if(!portraitTargets.length){
    ctx.clearRect(0,0,width,height);
-   console.error("Pixel portrait loaded, but the cutout contains no visible pixels.");
+   console.error("Portrait loaded, but the silhouette mask produced no visible pixels.");
    return;
   }
 
@@ -208,17 +213,37 @@ function createPixelPortrait(){
   raf=requestAnimationFrame(loop);
  }
 
- function imageReady(){
-  if(!img.naturalWidth){
-   console.error("Portrait image failed to load:",img.currentSrc||img.src);
+ function imagesReady(){
+  if(!img.naturalWidth||!mask.naturalWidth){
+   console.error("Unable to load portrait or silhouette mask.",{
+    portrait:img.currentSrc||img.src,
+    mask:mask.currentSrc||mask.src
+   });
    return;
   }
-  if(typeof img.decode==="function"){
-   img.decode().then(resize).catch(error=>{
-    console.warn("Portrait decode() rejected; trying canvas draw anyway.",error);
-    resize();
-   });
-  }else resize();
+  const decodes=[];
+  if(typeof img.decode==="function")decodes.push(img.decode());
+  if(typeof mask.decode==="function")decodes.push(mask.decode());
+  Promise.all(decodes).then(resize).catch(error=>{
+   console.warn("Image decode() rejected; trying canvas draw anyway.",error);
+   resize();
+  });
+ }
+
+ function waitForImages(){
+  if(img.complete&&mask.complete){
+   imagesReady();
+   return;
+  }
+  let readyCount=0;
+  const onReady=()=>{
+   readyCount++;
+   if(readyCount===2)imagesReady();
+  };
+  img.addEventListener("load",onReady,{once:true});
+  mask.addEventListener("load",onReady,{once:true});
+  img.addEventListener("error",()=>console.error("Unable to load portrait photo:",img.src),{once:true});
+  mask.addEventListener("error",()=>console.error("Unable to load portrait mask:",mask.src),{once:true});
  }
 
  frame.addEventListener("pointermove",e=>{
@@ -229,19 +254,15 @@ function createPixelPortrait(){
  },{passive:true});
  frame.addEventListener("pointerleave",()=>{pointer.active=false},{passive:true});
 
- if(img.complete&&img.naturalWidth)imageReady();
- else{
-  img.addEventListener("load",imageReady,{once:true});
-  img.addEventListener("error",()=>console.error("Unable to load the portrait cutout:",img.src),{once:true});
- }
+ waitForImages();
 
  if("ResizeObserver"in window){
   const observer=new ResizeObserver(()=>{
-   if(img.complete&&img.naturalWidth)resize();
+   if(img.complete&&img.naturalWidth&&mask.complete&&mask.naturalWidth)resize();
   });
   observer.observe(frame);
  }else window.addEventListener("resize",()=>{
-  if(img.complete&&img.naturalWidth)resize();
+  if(img.complete&&img.naturalWidth&&mask.complete&&mask.naturalWidth)resize();
  },{passive:true});
 
  document.addEventListener("portfolio-motion-change",()=>{
