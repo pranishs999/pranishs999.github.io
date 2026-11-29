@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 440 858 840" width="858" height="840">
   <defs>
-    <clipPath id="person">
+    <clipPath id="person" clipPathUnits="userSpaceOnUse">
       <path d="M365 526
         C359 510 362 492 374 481
         C389 463 414 455 439 458
