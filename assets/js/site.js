@@ -53,7 +53,7 @@ function createPixelPortrait(){
    if(lum>247)continue;
    portraitTargets.push({x:ox+x*cell+cell/2,y:oy+y*cell+cell/2,v:Math.max(0,Math.min(255,lum)),size:cell*.88});
   }
-  particles=portraitTargets.map(p=>({x:rand(-width,width*2),y:rand(-height,height*2),vx:rand(-1,1),vy:rand(-1,1),target:p,shade:p.v,size:p.size,delay:Math.random()*1.2}));
+  particles=portraitTargets.map((p,index)=>({index,x:rand(-width,width*2),y:rand(-height,height*2),vx:rand(-1,1),vy:rand(-1,1),target:p,shade:p.v,size:p.size,delay:Math.random()*1.2}));
   makeLogoTargets();phase="assemble";phaseStart=performance.now();draw(performance.now());
  }
  function makeLogoTargets(){
@@ -76,7 +76,7 @@ function createPixelPortrait(){
   if(nextPhase){phase=nextPhase;phaseStart=now;if(phase==="reform"){logoIndex=(logoIndex+1)%logos.length;makeLogoTargets()}}
   const toLogo=phase==="dissolve"?Math.min(1,elapsed/1.7):phase==="logo"?1:phase==="reform"?Math.max(0,1-elapsed/2):0;
   particles.forEach(p=>{
-   const portrait=p.target,lt=logoTargets[Math.floor(Math.random()*logoTargets.length)]||{x:width/2,y:height/2};
+   const portrait=p.target,lt=logoTargets[p.index%logoTargets.length]||{x:width/2,y:height/2};
    let tx=portrait.x,ty=portrait.y;
    if(phase==="dissolve"||phase==="logo"||phase==="reform"){tx=portrait.x+(lt.x-portrait.x)*toLogo;ty=portrait.y+(lt.y-portrait.y)*toLogo}
    if(phase==="assemble"&&elapsed<p.delay){tx=p.x;ty=p.y}
