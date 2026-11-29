@@ -37,4 +37,4 @@ Older exercises and unrelated experiments remain in GitHub but are not featured 
 - Live search indexing, AI search citations, Core Web Vitals or accessibility scores.
 - Production Supabase configuration, hosting headers or separate admin deployment.
 
-A JavaScript syntax check and static markup checks should be run before merging. Real-device visual review is still required for the portrait because syntax checks cannot tell whether a face is recognizable.
+JavaScript syntax and static markup checks passed in the working branch. Real-device visual review is still required for the portrait because syntax checks cannot tell whether a face is recognizable.
