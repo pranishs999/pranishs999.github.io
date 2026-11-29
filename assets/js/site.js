@@ -54,7 +54,7 @@ function createPixelPortrait(){
    portraitTargets.push({x:ox+x*cell+cell/2,y:oy+y*cell+cell/2,v:Math.max(0,Math.min(255,lum)),size:cell*.88});
   }
   particles=portraitTargets.map((p,index)=>({index,x:rand(-width,width*2),y:rand(-height,height*2),vx:rand(-1,1),vy:rand(-1,1),target:p,shade:p.v,size:p.size,delay:Math.random()*1.2}));
-  makeLogoTargets();phase="assemble";phaseStart=performance.now();draw(performance.now());
+  makeLogoTargets();phase="assemble";phaseStart=performance.now();draw(performance.now());start();
  }
  function makeLogoTargets(){
   logoTargets=[];const off=document.createElement("canvas"),o=off.getContext("2d");
