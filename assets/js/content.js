@@ -15,6 +15,7 @@
     const grid=document.querySelector(".project-grid"); if(!grid) return; grid.replaceChildren();
     rows.forEach((p,i)=>{
       const card=el("article","project-card"),top=el("div","project-top"),num=el("span","project-number",String(i+1).padStart(2,"0")),status=el("span","project-status",p.status||"Project");
+      const category=String(p.category||"").toLowerCase();card.dataset.category=category.includes("research")||String(p.title||"").toLowerCase().includes("aldra")?"research":category.includes("android")||category.includes("app")?"app":"web";card.dataset.title=[p.title,p.description,p.category,(p.technologies||[]).join(" ")].join(" ").toLowerCase();
       top.append(num,status); card.append(top);
       const art=el("div","project-art cms-art");
       if(p.image_url){const img=el("img","");img.src=p.image_url;img.alt=p.title+" project preview";img.loading="lazy";art.append(img);}

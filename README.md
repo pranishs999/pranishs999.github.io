@@ -1,6 +1,6 @@
 # Pranish Shrestha — Portfolio
 
-A responsive, single-page portfolio for Pranish Shrestha. The public site is static and requires no build step.
+A responsive pixel-art and 3D portfolio for Pranish Shrestha. The public site is static and requires no build step. It features a Three.js voxel island scene with a CSS fallback, a pixelated portrait generated from the existing profile photo, project search and filters, project detail dialogs, command-palette navigation, scroll progress, and reduced-motion controls.
 
 ## Admin CMS
 
