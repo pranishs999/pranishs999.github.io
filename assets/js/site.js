@@ -37,13 +37,15 @@ function createPixelPortrait(){
   if(!img.complete||!img.naturalWidth)return;
   const cols=Math.max(72,Math.min(140,Math.floor(width/4.8))),rows=Math.round(cols*1.28);
   sample.width=cols;sample.height=rows;sctx.fillStyle="#fff";sctx.fillRect(0,0,cols,rows);
-  const scale=Math.min((cols*.88)/img.naturalWidth,(rows*.92)/img.naturalHeight),w=img.naturalWidth*scale,h=img.naturalHeight*scale;
-  sctx.drawImage(img,(cols-w)/2,(rows-h)/2,w,h);
+  // Crop away the empty sky so the face, shoulders and torso use the available pixel detail.
+  const sx=img.naturalWidth*.12,sy=img.naturalHeight*.36,sw=img.naturalWidth*.76,sh=img.naturalHeight*.64;
+  const scale=Math.min((cols*.9)/sw,(rows*.96)/sh),w=sw*scale,h=sh*scale;
+  sctx.drawImage(img,sx,sy,sw,sh,(cols-w)/2,(rows-h)/2,w,h);
   const pixels=sctx.getImageData(0,0,cols,rows).data;portraitTargets=[];
   const cell=Math.min(width/(cols+4),height/(rows+4)),ox=(width-cols*cell)*.68,oy=(height-rows*cell)/2;
   for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){
    const i=(y*cols+x)*4,lum=.2126*pixels[i]+.7152*pixels[i+1]+.0722*pixels[i+2];
-   if(lum>247)continue;
+   if(lum>235)continue;
    portraitTargets.push({x:ox+x*cell+cell/2,y:oy+y*cell+cell/2,v:Math.max(0,Math.min(255,lum)),size:cell*.88});
   }
   particles=portraitTargets.map((p,index)=>({index,x:rand(-width,width*2),y:rand(-height,height*2),vx:rand(-1,1),vy:rand(-1,1),target:p,shade:p.v,size:p.size,delay:Math.random()*1.2}));
