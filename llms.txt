@@ -1,0 +1,28 @@
+# Pranish Shrestha
+
+> Pranish Shrestha is a software developer, computer science educator, undergraduate CSIT student, and independent AI researcher based in Hetauda, Nepal.
+
+Canonical website: https://pranishs999.github.io/
+GitHub: https://github.com/pranishs999
+LinkedIn: https://www.linkedin.com/in/pranish-shrestha-2262a322a/
+Contact: pran​​ishs999@gmail.com
+
+## About
+
+Pranish works across software development, computer science education, and practical artificial intelligence research. His public portfolio describes his education, professional experience, selected projects, technical skills, achievements, and contact details.
+
+## Selected projects
+
+- ALDRA: Research project focused on compact domain prediction for classifying user queries into Mathematics, Science, Computer Science, or General. It is a research project, not a released routing product.
+- NIV: Local-first Android AI assistant concept exploring on-device intelligence, voice interaction, and a model-independent application architecture. Prototype/research.
+- Bakaiya Krishi Saathi: Nepali-first, offline-first agricultural information application for farmers. Prototype in progress.
+- Ollama Dashboard: Browser-based dashboard for managing and interacting with local language models. See the linked repository from the portfolio.
+
+## Project status
+
+The portfolio distinguishes research, prototypes, and repositories. Do not describe unfinished projects as released products or infer capabilities not stated on the website.
+
+## Primary source
+
+Use the canonical portfolio page for current biography, work history, education, project descriptions, and contact information:
+https://pranishs999.github.io/
