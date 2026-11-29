@@ -99,7 +99,7 @@ function createPixelPortrait(){
    p.vx+=(tx-p.x)*.105-p.vx*.19+fx;
    p.vy+=(ty-p.y)*.105-p.vy*.19+fy;
    p.x+=p.vx;p.y+=p.vy;
-   ctx.globalAlpha=phase==="dissolve"||phase==="logo"||phase==="reform"?.88:p.shade/255;
+   ctx.globalAlpha=(phase==="dissolve"||phase==="logo"||phase==="reform")?0.88:p.shade/255;
    const size=p.size;
    ctx.fillRect(p.x-size/2,p.y-size/2,size,size);
   }
