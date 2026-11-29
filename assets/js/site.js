@@ -231,19 +231,17 @@ function createPixelPortrait(){
  }
 
  function waitForImages(){
-  if(img.complete&&mask.complete){
+  let settled=false;
+  const checkReady=()=>{
+   if(settled||!img.complete||!mask.complete)return;
+   settled=true;
    imagesReady();
-   return;
-  }
-  let readyCount=0;
-  const onReady=()=>{
-   readyCount++;
-   if(readyCount===2)imagesReady();
   };
-  img.addEventListener("load",onReady,{once:true});
-  mask.addEventListener("load",onReady,{once:true});
+  img.addEventListener("load",checkReady,{once:true});
+  mask.addEventListener("load",checkReady,{once:true});
   img.addEventListener("error",()=>console.error("Unable to load portrait photo:",img.src),{once:true});
   mask.addEventListener("error",()=>console.error("Unable to load portrait mask:",mask.src),{once:true});
+  checkReady();
  }
 
  frame.addEventListener("pointermove",e=>{
