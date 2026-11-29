@@ -22,3 +22,13 @@ body.reduce-motion *,body.reduce-motion *:before,body.reduce-motion *:after{anim
 .stage-label{color:#e8e8e8}
 .stage-label>span:last-child{margin-left:auto;color:#aaa}
 .hero-stage{isolation:isolate}
+
+/* Full-hero monochrome pixel portrait sits behind readable hero copy */
+.hero{position:relative;isolation:isolate}
+.hero-stage{position:absolute;inset:0;z-index:1;min-height:0;margin:0;opacity:.58;pointer-events:none}
+.hero-copy{position:relative;z-index:3}
+.scroll-cue{position:relative;z-index:3}
+.scene-frame{inset:0;border:0;clip-path:none;background:transparent!important}
+#world-canvas{opacity:.92}
+.stage-label,.scene-fallback,.scene-hud,.portrait-card,.stage-coordinates{display:none!important}
+@media(max-width:700px){.hero-stage{position:absolute;inset:0;min-height:0;margin:0;opacity:.42}.scene-frame{inset:0}}
